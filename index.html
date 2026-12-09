@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>MINE LUIZ</title>
+
+    <!-- Estilos (a ordem importa: cada arquivo pode sobrescrever o anterior) -->
+    <link rel="stylesheet" href="css/01-fonts.css" />
+    <link rel="stylesheet" href="css/02-base.css" />
+    <link rel="stylesheet" href="css/03-screens-menus.css" />
+    <link rel="stylesheet" href="css/04-hud.css" />
+    <link rel="stylesheet" href="css/05-inventory.css" />
+    <link rel="stylesheet" href="css/06-touch-controls.css" />
+    <link rel="stylesheet" href="css/07-orientation-overlay.css" />
+    <link rel="stylesheet" href="css/08-mod-menu.css" />
+    <link rel="stylesheet" href="css/09-animations-effects.css" />
+    <link rel="stylesheet" href="css/10-responsive.css" />
+  </head>
+
+  <body>
+    <!-- ============================================================
+         PALCO 3D E EFEITOS DE TELA
+         ============================================================ -->
+    <div id="stage"></div>
+    <div id="vig"></div>
+    <div id="dmg"></div>
+    <div id="flash"></div>
+
+    <!-- ============================================================
+         TELAS (menus)
+         ============================================================ -->
+
+    <!-- Menu principal -->
+    <div class="scr on" id="sMenu">
+      <div class="logo">
+        MINE LUIZ
+        <small>EXPLORE · CONSTRUA · SOBREVIVA</small>
+        <div id="splash"></div>
+      </div>
+      <button class="btn" data-go="sNew">Novo mundo</button>
+      <button class="btn" id="bCont" disabled>Continuar mundo</button>
+      <button class="btn" data-go="sSet">Configurações</button>
+      <button class="btn" data-go="sCred">Créditos</button>
+    </div>
+
+    <!-- Novo mundo -->
+    <div class="scr" id="sNew">
+      <div class="pn">
+        <h2>Novo mundo</h2>
+
+        <label class="f">Semente (opcional)</label>
+        <input type="text" id="seedIn" maxlength="24" placeholder="aleatória" />
+
+        <label class="f">Modo de jogo</label>
+        <div class="row" id="mRow">
+          <button class="btn" data-m="survival">Sobrevivência</button>
+          <button class="btn" data-m="creative">Criativo</button>
+          <button class="btn" data-m="adventure">Aventura</button>
+          <button class="btn" data-m="spectator">Espectador</button>
+          <button class="btn" data-m="zombie">🧟 Zumbi</button>
+        </div>
+
+        <label class="f">Dificuldade</label>
+        <div class="row" id="dRow">
+          <button class="btn" data-d="0">Pacífico</button>
+          <button class="btn" data-d="1">Fácil</button>
+          <button class="btn" data-d="2">Normal</button>
+          <button class="btn" data-d="3">Difícil</button>
+        </div>
+
+        <div class="row">
+          <button class="btn" data-go="sMenu">Voltar</button>
+          <button class="btn pri" id="bCreate">Criar mundo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Configurações -->
+    <div class="scr" id="sSet">
+      <div class="pn">
+        <h2>Configurações</h2>
+
+        <label class="f"
+          >Distância de renderização
+          <span><input type="range" id="sRd" min="2" max="10" step="1" /> <b id="sRdV"></b></span>
+        </label>
+        <label class="f"
+          >Campo de visão
+          <span><input type="range" id="sFov" min="60" max="110" step="1" /> <b id="sFovV"></b></span>
+        </label>
+        <label class="f"
+          >Sensibilidade
+          <span><input type="range" id="sSens" min=".3" max="2.5" step=".1" /> <b id="sSensV"></b></span>
+        </label>
+        <label class="f"
+          >Volume geral
+          <span><input type="range" id="sVol" min="0" max="1" step=".05" /> <b id="sVolV"></b></span>
+        </label>
+        <label class="f"
+          >Música e ambiente
+          <span><input type="range" id="sMus" min="0" max="1" step=".05" /> <b id="sMusV"></b></span>
+        </label>
+        <label class="f"
+          >Qualidade gráfica
+          <select id="sQ">
+            <option value="auto">Automática</option>
+            <option value="ultra">Ultra (sombras, água, bloom)</option>
+            <option value="high">Alta</option>
+            <option value="med">Média</option>
+            <option value="low">Básico</option>
+          </select>
+        </label>
+        <label class="f"
+          >Oclusão ambiental (sombras nos cantos) <input type="checkbox" id="tAO"
+        /></label>
+        <label class="f">Nuvens <input type="checkbox" id="tCl" /></label>
+        <label class="f">Mostrar FPS <input type="checkbox" id="tFps" /></label>
+        
+        <div class="f">
+        <b>SHADER PERSONALIZADO (.GLSL)</b>
+         <label for="shaderFile" class="btn
+           shaderFileText">
+           ESCOLHER ARQUIVO
+        </label>
+        <input 
+          type="file" 
+          id="shaderFile" 
+          accept=".glsl"
+          hidden>
+
+        <div class="row">
+          <button class="btn pri" id="applyShader">
+             Aplicar Shader
+          </button>
+          <button class="btn" id="removeShader">
+            Remover Shader
+          </button>
+        </div>
+
+        <small id="shaderStatus">Nenhum shader carregado</small>
+        </div>
+      
+        <div class="row">
+          <button class="btn" id="bFull">Tela cheia</button>
+          <button class="btn" id="bResetAll">Apagar mundo salvo</button>
+        </div>
+        <div class="row">
+          <button class="btn pri" id="bSetBack">Voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Créditos -->
+    <div class="scr" id="sCred">
+      <div class="pn">
+        <h2>Créditos</h2>
+        <div style="line-height: 1.3">
+          MINE LUIZ é um jogo de blocos original, com mundo gerado proceduralmente, texturas
+          desenhadas por código e sons sintetizados em tempo real. Gráficos 3D: Three.js, com
+          sombras em tempo real, água e céu procedurais, vegetação ao vento e pós-processamento
+          HDR.
+        </div>
+        <button class="btn pri" data-go="sMenu">Voltar</button>
+      </div>
+    </div>
+
+    <!-- Pausa -->
+    <div class="scr" id="sPause">
+      <div class="pn" style="align-items: center">
+        <h2>Jogo pausado</h2>
+        <button class="btn pri" id="bResume">Continuar</button>
+        <button class="btn" id="bSave">Salvar mundo</button>
+        <button class="btn" data-go="sSet">Configurações</button>
+        <button class="btn" id="bModOpen">⚙ Mod Menu</button>
+        <button class="btn" id="bExit">Salvar e sair</button>
+      </div>
+    </div>
+
+    <!-- Mod Menu -->
+    <div class="scr" id="sMod" style="background: rgba(0, 0, 0, 0.2)">
+      <div class="pn" style="background: rgba(30, 30, 34, 0.9)">
+        <h2>⚙ MOD MENU</h2>
+
+        <!-- Abas -->
+        <div class="row">
+          <button class="btn mini sel" data-tab="tWx">Clima</button>
+          <button class="btn mini" data-tab="tTm">Hora</button>
+          <button class="btn mini" data-tab="tMb">Mobs</button>
+          <button class="btn mini" data-tab="tPl">Jogador</button>
+          <button class="btn mini" data-tab="tSd">Som</button>
+        </div>
+        <div id="modMsg"></div>
+
+        <!-- Aba: Clima -->
+        <div class="tab on" id="tWx">
+          <div class="grid2">
+            <button class="btn" data-wx="sun">☀ Limpo</button>
+            <button class="btn" data-wx="rain">🌧 Chuva</button>
+            <button class="btn" data-wx="storm">⛈ Tempestade</button>
+            <button class="btn" data-wx="snow">❄ Neve</button>
+          </div>
+          <label class="f"
+            >Intensidade da chuva
+            <span><input type="range" id="mRi" min=".15" max="1" step=".05" /> <b id="mRiV"></b></span>
+          </label>
+          <label class="f"
+            >Neblina
+            <span><input type="range" id="mFog" min="0" max="1" step=".05" /> <b id="mFogV"></b></span>
+          </label>
+          <label class="f">Travar clima (não muda sozinho) <input type="checkbox" id="mLock" /></label>
+          <div class="grid2">
+            <button class="btn" id="bBoltNear">⚡ Raio perto</button>
+            <button class="btn" id="bBoltFar">⚡ Raio longe</button>
+          </div>
+        </div>
+
+        <!-- Aba: Hora -->
+        <div class="tab" id="tTm">
+          <div class="grid2">
+            <button class="btn" data-tod="0">🌅 Amanhecer</button>
+            <button class="btn" data-tod=".25">☀ Meio-dia</button>
+            <button class="btn" data-tod=".5">🌇 Pôr do sol</button>
+            <button class="btn" data-tod=".75">🌙 Meia-noite</button>
+          </div>
+          <label class="f"
+            >Hora do dia
+            <span><input type="range" id="mTod" min="0" max=".99" step=".01" /> <b id="mTodV"></b></span>
+          </label>
+          <label class="f"
+            >Velocidade do tempo
+            <span><input type="range" id="mSpd" min=".25" max="20" step=".25" /> <b id="mSpdV"></b></span>
+          </label>
+          <label class="f">Congelar o tempo <input type="checkbox" id="mTodLock" /></label>
+        </div>
+
+        <!-- Aba: Mobs -->
+        <div class="tab" id="tMb">
+          <div class="grid2">
+            <button class="btn" data-sp="cow">🐄 Vaca</button>
+            <button class="btn" data-sp="pig">🐖 Porco</button>
+            <button class="btn" data-sp="sheep">🐑 Ovelha</button>
+            <button class="btn" data-sp="chicken">🐔 Galinha</button>
+            <button class="btn" data-sp="zombie">🧟 Zumbi</button>
+            <button class="btn" data-sp="skeleton">💀 Esqueleto</button>
+            <button class="btn" data-sp="creeper">💥 Creeper</button>
+            <button class="btn" data-sp="spider">🕷 Aranha</button>
+          </div>
+          <div class="grid2">
+            <button class="btn" data-sp="wolf">🐺 Lobo</button>
+            <button class="btn" data-sp="ocelot">🐱 Jaguatirica</button>
+            <button class="btn" data-sp="golem">🗿 Golem de ferro</button>
+            <button class="btn" data-sp="ender">👁 Enderman</button>
+            <button class="btn" data-sp="slime">🟢 Slime</button>
+            <button class="btn" data-sp="sfish">🐛 Traça-prateada</button>
+            <button class="btn" data-sp="zpig">🐷 Porco-zumbi</button>
+            <button class="btn" data-sp="ghast">👻 Ghast</button>
+            <button class="btn" data-sp="blaze">🔥 Blaze</button>
+            <button class="btn" data-sp="magma">🌋 Cubo de magma</button>
+          </div>
+          <div class="grid2">
+            <button class="btn" id="bNether">🌀 Nether ⇄ Mundo</button>
+            <button class="btn" id="bKit">🎁 Kit do portal</button>
+          </div>
+          <div class="grid2">
+            <button class="btn" id="bKillMobs">🗑 Remover todos</button>
+            <button class="btn" id="bKillHost">☠ Remover hostis</button>
+          </div>
+          <label class="f">Sem spawn de mobs hostis <input type="checkbox" id="mNoHost" /></label>
+          <label class="f">Congelar mobs (pacificar) <input type="checkbox" id="mFreeze" /></label>
+        </div>
+
+        <!-- Aba: Jogador -->
+        <div class="tab" id="tPl">
+          <div class="grid2">
+            <button class="btn" data-gm="survival">Sobrevivência</button>
+            <button class="btn" data-gm="creative">Criativo</button>
+            <button class="btn" data-gm="adventure">Aventura</button>
+            <button class="btn" data-gm="spectator">Espectador</button>
+          </div>
+          <label class="f">Imortal <input type="checkbox" id="mGod" /></label>
+          <label class="f">Voar <input type="checkbox" id="mFly" /></label>
+          <label class="f"
+            >Velocidade
+            <span><input type="range" id="mWalk" min="1" max="4" step=".25" /> <b id="mWalkV"></b></span>
+          </label>
+          <label class="f">Pulo alto <input type="checkbox" id="mJump" /></label>
+          <div class="grid2">
+            <button class="btn" id="bHeal">❤ Curar tudo</button>
+            <button class="btn" id="bKit">🎒 Kit diamante</button>
+            <button class="btn" id="bSpawnTp">📍 Ir ao spawn</button>
+          </div>
+        </div>
+
+        <!-- Aba: Som -->
+        <div class="tab" id="tSd">
+          <label class="f"
+            >Volume geral
+            <span><input type="range" id="mVol" min="0" max="1" step=".05" /> <b id="mVolV"></b></span>
+          </label>
+          <label class="f"
+            >Música
+            <span><input type="range" id="mMus" min="0" max="1" step=".05" /> <b id="mMusV"></b></span>
+          </label>
+          <label class="f"
+            >Ambiente (chuva, vento, caverna)
+            <span><input type="range" id="mAmb" min="0" max="1" step=".05" /> <b id="mAmbV"></b></span>
+          </label>
+          <label class="f"
+            >Sons dos mobs
+            <span><input type="range" id="mMobv" min="0" max="1" step=".05" /> <b id="mMobvV"></b></span>
+          </label>
+          <div class="grid2">
+            <button class="btn" id="bTstThunder">⛈ Testar trovão</button>
+            <button class="btn" id="bTstBoom">💥 Testar explosão</button>
+            <button class="btn" id="bTstMusic">🎹 Tocar música</button>
+            <button class="btn" id="bTstCave">🕳 Som de caverna</button>
+          </div>
+        </div>
+
+        <!-- Rodapé do Mod Menu -->
+        <div class="row">
+          <button class="btn" id="bModBack">Voltar</button>
+          <button class="btn pri" id="bModPlay">Jogar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Morte -->
+    <div class="scr" id="sDead" style="background: rgba(120, 0, 0, 0.6)">
+      <div class="logo" style="font-size: 64px">Você morreu!</div>
+      <div id="dScore" style="font-size: 26px"></div>
+      <button class="btn pri" id="bResp">Renascer</button>
+      <button class="btn" id="bDeadMenu">Menu principal</button>
+    </div>
+
+    <!-- Carregando -->
+    <div class="scr" id="sLoad" style="background: #1a1a1a">
+      <div class="logo" style="font-size: 54px">MINE LUIZ</div>
+      <div id="loadT" style="font-size: 26px">Gerando mundo...</div>
+    </div>
+
+    <!-- Inventário -->
+    <div class="scr" id="sUI">
+      <div id="uiBox"></div>
+    </div>
+    <div id="curI"></div>
+
+    <!-- ============================================================
+         HUD (durante o jogo)
+         ============================================================ -->
+    <div id="hud">
+      <div id="cross"></div>
+      <div id="prog"></div>
+      <div id="dbg"></div>
+      <div id="fpsB"></div>
+      <div id="toast"></div>
+      <div id="air"></div>
+
+      <div id="hb">
+        <div id="stat">
+          <div id="hp"></div>
+          <div id="fd"></div>
+        </div>
+        <div id="xpw">
+          <div id="xpb"></div>
+          <span id="xpl"></span>
+        </div>
+        <div id="hotbar"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CONTROLES DE TOQUE (celular)
+         ============================================================ -->
+    <div id="touch">
+      <div id="lookz"></div>
+      <div id="joy"><div id="knob"></div></div>
+      <div class="tb" id="bJump" aria-label="Pular"></div>
+      <div class="tb" id="bZoom" aria-label="Zoom da câmera" title="Segure e arraste para cima ou para baixo" aria-label="Zoom"></div>
+      <div class="tb" id="bBrk" aria-label="Atacar / minerar"></div>
+      <div class="tb" id="bPlc" aria-label="Colocar"></div>
+      <div class="tb" id="bInv" aria-label="Inventário"></div>
+      <div class="tb" id="bSneak" aria-label="Agachar"></div>
+      <div class="tb" id="bPause" aria-label="Pausar"></div>
+      <div class="tb" id="bMod" aria-label="Mod menu"></div>
+    </div>
+
+    <!-- ============================================================
+         AVISOS
+         ============================================================ -->
+    <div id="sndHint">🔊 Toque ou clique em qualquer lugar para ativar som e música</div>
+
+    <div id="rot">
+      <div style="font-size: 60px">📱↻</div>
+      <div>Gire o celular para<br />o modo paisagem</div>
+      <button class="btn pri" id="rotFull">Ativar tela cheia</button>
+      <button class="btn" id="rotSkip">Jogar assim mesmo</button>
+    </div>
+
+    <div
+      id="noThree"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: #111;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+      "
+    >
+      Não foi possível carregar o motor 3D (Three.js). Conecte-se à internet e recarregue.
+    </div>
+
+    <!-- ============================================================
+         SCRIPTS
+         A ordem importa: todos compartilham o mesmo escopo global.
+         ============================================================ -->
+
+    <!-- 1) Motor 3D (Three.js r128, licença MIT) -->
+    <script src="js/vendor/three.min.js"></script>
+    <script src="js/check-three.js"></script>
+
+    <!-- 2) Dados pesados (áudio em base64 e tabela de armas) -->
+    <script src="js/data/audio-samples.js"></script>
+    <script src="js/data/audio-guns.js"></script>
+    <script src="js/data/weapons-table.js"></script>
+
+    <!-- 3) Código do jogo, em ordem de execução -->
+    <script src="js/game/01-core-utils-noise-blocks.js"></script>
+    <script src="js/game/02-furniture-models.js"></script>
+    <script src="js/game/03-nether-dimensions.js"></script>
+    <script src="js/game/04-city-biome.js"></script>
+    <script src="js/game/05-farms.js"></script>
+    <script src="js/game/06-audio-engine.js"></script>
+    <script src="js/game/07-audio-music-inventory-physics-mobs.js"></script>
+    <script src="js/game/08-render-shaders-glsl.js"></script>
+    <script src="js/game/09-render-pipeline.js"></script>
+    <script src="js/game/10-mobs-new.js"></script>
+    <script src="js/game/11-weather-hud-inventory-ui.js"></script>
+    <script src="js/game/12-menus-save-touch-boot.js"></script>
+    <script src="js/game/13-freeze-guard-weapons-tornado.js"></script>
+    <script src="js/game/14-city-pedestrians-cars.js"></script>
+    <script src="js/game/15-bindings-hud-cheats.js"></script>
+    <script src="js/game/16-online-nlnet.js"></script>
+    <script src="js/game/17-online-rooms.js"></script>
+    <script src="js/game/18-biomes-zoo-wild-animals.js"></script>
+    <script src="js/game/19-animals-ai-sounds.js"></script>
+    <script src="js/game/20-arms-vehicles-birds-weather.js"></script>
+    <script src="js/game/21-luiz-mansion.js"></script>
+    <script src="js/game/22-cats-dogs-house-entities.js"></script>
+    <script src="js/game/23-real-flight.js"></script>
+    <script src="js/game/24-giant-trees-driving.js"></script>
+    <script src="js/game/25-house-lighting-collision.js"></script>
+    <script src="js/game/26-stable-audio-grenades-moon.js"></script>
+    <script src="js/game/27-animal-sounds-boats.js"></script>
+    <script src="js/game/28-minecraft-arm-weapons-aim.js"></script>
+    <script src="js/game/29-zombie-survival-mode.js"></script>
+    <script src="js/game/30-realistic-blocks-low-quality.js"></script>
+    <script src="js/game/31-house-light-talk-pets-minimap.js"></script>
+    <script src="js/game/32-zombie-walking-dead.js"></script>
+    <script src="js/game/33-never-silent-sound-weapon-models.js"></script>
+    <script src="js/game/34-flashlight-helicopter-chest.js"></script>
+    <script src="js/game/35-zombie-fixed-zones-isolated-city.js"></script>
+    <script src="js/game/36-final-fixes.js"></script>
+  <!--Shader -->
+ 
+  <!-- -->
+<script src="js/custom-shader.js"></script>
+  </body>
+</html>
