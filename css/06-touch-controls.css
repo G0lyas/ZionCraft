@@ -1,0 +1,130 @@
+/* Controles de toque (joystick e botões) */
+/* toque */
+#touch {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+#touch.on {
+  display: block;
+}
+#lookz {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+}
+#joy {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  pointer-events: auto;
+  touch-action: none;
+}
+#knob {
+  position: absolute;
+  left: 41px;
+  top: 41px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+.tb {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba(10, 22, 38, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: 0;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(220,240,255,.65);
+  box-shadow: 0 5px 16px rgba(0,0,0,.38), inset 0 1px 5px rgba(255,255,255,.12);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+.tb.on {
+  background-color: rgba(35, 130, 210, 0.72);
+  transform: scale(.94);
+}
+#bJump {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(86px, calc(70px + env(safe-area-inset-bottom)));
+}
+#bBrk {
+  right: max(84px, calc(68px + env(safe-area-inset-right)));
+  bottom: max(40px, env(safe-area-inset-bottom));
+  width: 66px;
+  height: 66px;
+}
+#bPlc {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+#bInv {
+  right: max(16px, env(safe-area-inset-right));
+  top: max(60px, calc(46px + env(safe-area-inset-top)));
+}
+#bSneak {
+  left: max(168px, calc(156px + env(safe-area-inset-left)));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+#bPause {
+  left: max(16px, env(safe-area-inset-left));
+  top: max(10px, env(safe-area-inset-top));
+}
+#bMod {
+  left: max(78px, calc(66px + env(safe-area-inset-left)));
+  top: max(10px, env(safe-area-inset-top));
+}
+
+/* Botão de zoom da câmera */
+#bZoom {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(154px, calc(138px + env(safe-area-inset-bottom)));
+  width: 56px;
+  height: 56px;
+  z-index: 20;
+  background-color: rgba(10, 22, 38, 0.82);
+  border: 1px solid rgba(110, 195, 255, 0.95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+#bZoom.on {
+  background-color: rgba(30, 130, 210, 0.95);
+  border-color: #9bd8ff;
+  transform: scale(0.94);
+}
+
+/* Ícones PNG dos controles mobile */
+#bJump { background-image: url('../assets/pulo.png'); }
+#bZoom { background-image: url('../assets/zoom.png'); }
+#bBrk { background-image: url('../assets/ataque.png'); }
+#bPlc { background-image: url('../assets/colocar.png'); }
+#bInv { background-image: url('../assets/inventario.png'); }
+#bSneak { background-image: url('../assets/agachar.png'); }
+#bPause { background-image: url('../assets/pausa.png'); }
+#bMod { background-image: url('../assets/mod.png'); }
+#bZoom { width: 64px; height: 64px; }
+#bBrk { width: 70px; height: 70px; }
+#bJump { width: 66px; height: 66px; }
+#bPlc, #bInv, #bSneak, #bPause, #bMod { width: 54px; height: 54px; }
+#joy { background: radial-gradient(circle, rgba(170,210,245,.16), rgba(20,35,55,.5)); border-color: rgba(210,235,255,.48); box-shadow: inset 0 0 18px rgba(0,0,0,.24); }
+#knob { background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(120,170,210,.48)); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 3px 10px rgba(0,0,0,.35); }

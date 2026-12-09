@@ -1,0 +1,38 @@
+/* Ajustes para telas baixas */
+@media (max-height: 520px) {
+  .btn {
+    font-size: 19px;
+    padding: 5px 10px;
+  }
+  .pn {
+    padding: 8px;
+  }
+  .pn h2 {
+    font-size: 26px;
+  }
+  .logo {
+    font-size: 60px;
+  }
+  #hotbar .hs {
+    width: 38px;
+    height: 38px;
+  }
+  .hs img {
+    width: 28px;
+    height: 28px;
+  }
+  #stat {
+    font-size: 17px;
+  }
+  .sl {
+    width: 38px;
+    height: 38px;
+  }
+  .sl img {
+    width: 28px;
+    height: 28px;
+  }
+  .gr {
+    grid-template-columns: repeat(9, 38px) !important;
+  }
+}
